@@ -175,3 +175,277 @@ main > button {
     padding: 18px;
   }
 }
+
+/* Countdown Timer */
+
+.invitation {
+  max-width: 600px;
+  overflow-wrap: anywhere;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #c9dff0;
+  border: 1.5px solid #21374c;
+  border-radius: 12px;
+  padding: 18px 4px;
+  box-shadow: 3px 3px 0 #21374c;
+}
+
+.countdown-number {
+  font-size: clamp(20px, 5vw, 36px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+@media (max-width: 480px) {
+  .countdown {
+    gap: 6px;
+  }
+
+  .invitation {
+    padding: 24px 16px;
+  }
+}
+
+/* Guest RSVP */
+
+.rsvp-section {
+  margin: 30px 0;
+  padding: 24px;
+  background: #f9f5ea;
+  border: 1.5px solid #21374c;
+  border-radius: 18px;
+}
+
+.rsvp-section h2 {
+  margin: 0 0 10px;
+}
+
+.rsvp-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rsvp-options button {
+  background: white;
+  text-align: left;
+}
+
+.rsvp-options button.selected {
+  background: #c9dff0;
+  box-shadow: 3px 3px 0 #21374c;
+}
+
+.rsvp-submit {
+  background: #21374c;
+  color: white;
+  margin-top: 8px;
+}
+
+.rsvp-submit:hover:not(:disabled) {
+  background: #f4c76b;
+  color: #21374c;
+}
+
+.rsvp-success {
+  background: #c9dff0;
+  padding: 24px;
+  margin: 30px 0;
+  border: 1.5px solid #21374c;
+  border-radius: 18px;
+}
+
+.rsvp-success h2 {
+  margin-top: 0;
+}
+
+/* Live Attendance */
+
+.attendance {
+  margin: 30px 0;
+}
+
+.attendance h2 {
+  margin: 0 0 20px;
+}
+
+.attendance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.attendance-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 6px;
+  border: 1.5px solid #21374c;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #21374c;
+}
+
+.attendance-card strong {
+  font-size: 32px;
+}
+
+.attendance-card span {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.attendance-card.going {
+  background: #dce9d5;
+}
+
+.attendance-card.maybe {
+  background: #f8e6b0;
+}
+
+.attendance-card.not-going {
+  background: #eed9dc;
+}
+
+.live-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #999999;
+}
+
+.live-dot.online {
+  background: #43865a;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Host Guest List */
+
+.guest-list-button {
+  display: block;
+  margin-top: 16px;
+  background: white;
+}
+
+.guest-list {
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border: 1.5px solid #21374c;
+  border-radius: 14px;
+}
+
+.guest-list h3 {
+  font-size: 20px;
+}
+
+.guest-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.guest-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid #dddddd;
+}
+
+.guest-status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.guest-status.going {
+  background: #dce9d5;
+}
+
+.guest-status.maybe {
+  background: #f8e6b0;
+}
+
+.guest-status.not_going {
+  background: #eed9dc;
+}
+
+/* Share Invitation */
+
+.copy-link-button {
+  display: block;
+  margin-top: 16px;
+  background: #f4c76b;
+}
+
+.copy-link-button:hover:not(:disabled) {
+  background: #ffffff;
+}
+/* Edit Event */
+
+.edit-event-button {
+  margin-top: 16px;
+  background: white;
+}
+
+.edit-event-button:hover:not(:disabled) {
+  background: #f4c76b;
+}
+/* Delete Event */
+
+.delete-event-button {
+  margin-top: 16px;
+  margin-left: 10px;
+  background: #eed9dc;
+  color: #a13232;
+  border-color: #a13232;
+}
+
+.delete-event-button:hover:not(:disabled) {
+  background: #a13232;
+  color: white;
+}

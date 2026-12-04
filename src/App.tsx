@@ -1,3 +1,4 @@
+import Invitation from './components/Invitation'
 import Dashboard from './components/Dashboard'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -57,7 +58,13 @@ function App() {
     setMessage(error ? error.message : '')
   }
 
-  
+const path = window.location.pathname
+
+if (path.startsWith('/event/')) {
+  const eventId = path.split('/')[2]
+
+  return <Invitation eventId={eventId} />
+}
 
 if (session) {
   return (
