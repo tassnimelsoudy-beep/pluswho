@@ -1,4 +1,4 @@
-
+import Dashboard from './components/Dashboard'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
@@ -57,16 +57,20 @@ function App() {
     setMessage(error ? error.message : '')
   }
 
-  if (session) {
-    return (
-      <main>
-        <h1>Welcome to PlusWho!</h1>
-        <p>Signed in as {session.user.email}</p>
-        <button onClick={handleLogout}>Log out</button>
-        {message && <p>{message}</p>}
-      </main>
-    )
-  }
+  
+
+if (session) {
+  return (
+    <Dashboard
+      key={session.user.id}
+      email={session.user.email ?? 'Host'}
+      userId={session.user.id}
+      onLogout={handleLogout}
+    />
+  )
+}
+
+
 
   return (
     <main>
