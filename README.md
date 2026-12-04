@@ -1,75 +1,70 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# PlusWho?
 
-Currently, two official plugins are available:
+**Good plans. Better company.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A full-stack event management platform that lets hosts create shareable invitations, track RSVPs in real time, and manage guest attendance without requiring guests to create an account.
 
-## React Compiler
+[Live Demo](https://pluswho1.vercel.app/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Preview
 
-## Expanding the ESLint configuration
+## Application Preview
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Guest Invitation & Live Countdown
+![Invitation Page](screenshots/preview.png)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Host Dashboard
+![Host Dashboard](screenshots/dashboard.png)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Authentication
+![Login Page](screenshots/login.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 
-```
+![PlusWho Preview](screenshots/preview.png)
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Features
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Secure user authentication and session management
+- Create, edit, and delete events
+- Shareable event invitation links
+- Dynamic live countdown timers
+- Account-free guest RSVP submissions
+- Real-time attendance tracking across connected clients
+- Private guest lists for event hosts
+- Persistent RSVP responses using browser-based UUID tokens
+- Responsive, custom-designed interface
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech Stack
 
-```
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| TypeScript | Type safety |
+| CSS3 | Responsive UI design |
+| Supabase | Backend infrastructure |
+| PostgreSQL | Relational database |
+| PL/pgSQL | Database functions and triggers |
+| Supabase Auth | Authentication |
+| Supabase Realtime | Live attendance synchronization |
+| Vite | Build tooling |
+| Vercel | Production deployment |
+
+## Technical Highlights
+
+- Event-driven architecture using PostgreSQL triggers and WebSocket subscriptions.
+- Row Level Security (RLS) policies restricting access to private event and guest data.
+- Database upsert operations and composite unique constraints to prevent duplicate RSVPs from the same browser.
+- Controlled RPC functions supporting account-free guest interactions.
+- Cascading foreign key constraints for event and RSVP deletion.
+- Fallback polling for real-time connection interruptions.
+
+## Architecture
+
+React + TypeScript → Supabase API → PostgreSQL
+
+PostgreSQL Triggers → Realtime Broadcast → React UI Updates
+
+## Project Status
+
+Deployed MVP. Additional security testing, spam prevention, and usability improvements are planned.
